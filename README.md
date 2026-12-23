@@ -1,10 +1,15 @@
 # Görüntü İşleme Workshop Çalışmaları
 
-Bu depo, OpenCV ve NumPy kullanarak gerçekleştirdiğimiz görüntü işleme workshop uygulamalarını ve `ders1.py`–`ders15.py` kod dosyalarının açıklamalarını içerir.
+Bu depo, OpenCV ve NumPy kullanarak gerçekleştirdiğimiz görüntü işleme workshop uygulamalarını ve ders dosyalarının açıklamalarını içerir.
 
 ## Kurulum
 ```bash
 pip install opencv-python numpy
+```
+
+Ek dersler için isteğe bağlı paketler:
+```bash
+pip install customtkinter pillow ultralytics lap
 ```
 
 ## Kod Dosyaları ve Açıklamaları
@@ -53,3 +58,24 @@ HSV renk uzayında trackbar ile H/S/V aralığı ve çekirdek boyutu ayarı suna
 
 ### ders15.py
 Sahnedeki görüntüyü eşikleyip morfolojik temizleme ardından dış konturları çıkarır ve `ASGARI_ALAN` filtresiyle gürültüyü eler. Nesneleri alana göre sıralayıp bounding box, ağırlık merkezi ve en-boy oranını çizer.
+
+### _16_Ders.py
+Öklid mesafesine dayalı `MerkezIzleyici` ile çoklu nesne kimlik takibi yapar, yörünge izi çizer ve `CizgiSayaci` ile çizgiyi aşağı/yukarı geçen nesneleri sayar. Kaynak verilmezse hareketli sentetik sahne üzerinde çalışır.
+
+### _17_Ders.py
+`customtkinter` ve `PIL` tabanlı masaüstü kontrol paneli sunar; video/kamera açma, parlaklık/kontrast/eşik ayarları, fareyle yeşil/kırmızı ROI çizimi, ekran görüntüsü alma ve `ciktilar/` altına MP4 kayıt özelliklerini içerir.
+
+### _18_Ders.py
+Haar Cascade yüz tespiti ve kenar/kontur tabanlı plaka adayı bulma ile KVKK anonimleştirme yapar; bulanıklaştırma, mozaikleme ve düz kapatma yöntemlerini canlı kamera, resim veya sentetik sahnede karşılaştırır.
+
+### _19_Ders.py
+LAB+CLAHE dengeleme, HSV su rengi öğrenme, ufuk maskeleme ve MOG2 arka plan çıkarıcıyı birleştirerek su üstü hedef tespiti yapar; renk, hareket ve kesişim kipleri arasında geçiş sunar.
+
+### _20_Ders.py
+Su üstü hedef takibi üzerine `KomutUretici`, `Kalibrasyon`, `HizTakipcisi` ve `YasakBolge` modüllerini ekler; ihlal alarmı, HUD ve `ciktilar/telemetri.json` kaydı üretir.
+
+### _21_Ders.py
+`ultralytics` YOLOv8 (`yolov8s.pt`) ile kamera, resim ve videoda nesne tespiti yapar; güven eşiği deneyi, `yolov8n.pt`/`yolov8s.pt` hız kıyaslaması ve trafik sınıfı filtresi sunar.
+
+### _22_Ders.py
+YOLOv8 + ByteTrack (`lap` bağımlılığı ile) kullanarak sol/sağ şerit poligonlarında anlık ve toplam araç yoğunluğunu analiz eder; sonuçları `ciktilar/trafik_analizi.json` dosyasına kaydeder.
